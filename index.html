@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawWorld - Tu PetShop de Confianza</title>
+  <style>
+    /* --- VARIABLES Y RESET --- */
+    :root {
+      --primary: #FF7A59;
+      --secondary: #4ECDC4;
+      --accent: #FFE66D;
+      --dark: #2F2E41;
+      --light: #F7F9FC;
+      --white: #FFFFFF;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* --- KEYFRAMES / ANIMACIONES --- */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- NAVEGACIÓN --- */
+    header {
+      background: var(--white);
+      padding: 1.2rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      display: inline-block;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--primary);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4rem 8%;
+      background: linear-gradient(135deg, #FFF6F3 0%, #E8F8F7 100%);
+      min-height: 75vh;
+    }
+
+    .hero-text {
+      max-width: 50%;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .hero-text h1 {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h1 span {
+      color: var(--primary);
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      background-color: var(--primary);
+      color: var(--white);
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(255, 122, 89, 0.4);
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(255, 122, 89, 0.5);
+      background-color: #ff6542;
+    }
+
+    .hero-image {
+      font-size: 10rem;
+      text-align: center;
+      animation: float 4s infinite ease-in-out;
+      user-select: none;
+    }
+
+    /* --- CATEGORÍAS --- */
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin: 4rem 0 1rem;
+      color: var(--dark);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 3rem;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      padding: 0 8%;
+    }
+
+    .category-card {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--secondary);
+      box-shadow: 0 12px 30px rgba(78, 205, 196, 0.2);
+    }
+
+    .category-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+      transition: var(--transition);
+    }
+
+    .category-card:hover .category-icon {
+      transform: scale(1.2) rotate(8deg);
+    }
+
+    .category-card h3 {
+      font-size: 1.3rem;
+      color: var(--dark);
+    }
+
+    /* --- PRODUCTOS --- */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      padding: 0 8% 4rem;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--accent);
+      color: var(--dark);
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    .product-img {
+      background: #F0F4F8;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      transition: var(--transition);
+    }
+
+    .product-card:hover .product-img {
+      background: #E6ECF2;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--secondary);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: auto;
+      margin-bottom: 1rem;
+    }
+
+    .btn-add {
+      background: var(--dark);
+      color: var(--white);
+      border: none;
+      padding: 0.7rem;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    .btn-add:hover {
+      background: var(--primary);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background: var(--dark);
+      color: var(--white);
+      text-align: center;
+      padding: 3rem 8%;
+      margin-top: 4rem;
+    }
+
+    footer p {
+      opacity: 0.8;
+      font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 2rem;
+      }
+      .hero-text {
+        max-width: 100%;
+        margin-bottom: 2rem;
+      }
+      .hero-text h1 {
+        font-size: 2.3rem;
+      }
+      nav ul {
+        display: none; /* Simplificado para demo */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header>
+    <a href="#" class="logo"><span>🐾</span> PawWorld</a>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#categorias">Categorías</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="inicio">
+    <div class="hero-text">
+      <h1>Todo lo que tu mascota necesita para <span>ser feliz</span></h1>
+      <p>Encuentra los mejores alimentos, juguetes interactivos y accesorios con envíos en 24 horas.</p>
+      <a href="#productos" class="btn">Explorar Catálogo</a>
+    </div>
+    <div class="hero-image">
+      🐶
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section id="categorias">
+    <h2 class="section-title">Tipos de Productos</h2>
+    <p class="subtitle">Selecciona según la necesidad de tu peludo</p>
+    
+    <div class="categories-grid">
+      <div class="category-card">
+        <div class="category-icon">🍖</div>
+        <h3>Alimentos</h3>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🎾</div>
+        <h3>Juguetes</h3>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🦮</div>
+        <h3>Accesorios</h3>
+      </div>
+      <div class="category-card">
+        <div class="category-icon">🧼</div>
+        <h3>Higiene & Cuidado</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS DESTACADOS -->
+  <section id="productos">
+    <h2 class="section-title">Productos Destacados</h2>
+    <p class="subtitle">Lo más vendido de la semana</p>
+
+    <div class="products-grid">
+      
+      <!-- Producto 1 -->
+      <div class="product-card">
+        <span class="badge">Top Ventas</span>
+        <div class="product-img">🐱</div>
+        <div class="product-info">
+          <span class="product-tag">Accesorios</span>
+          <h3 class="product-title">Rascador Múltiple para Gato</h3>
+          <div class="product-price">$34.99</div>
+          <button class="btn-add">Añadir al Carrito</button>
+        </div>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="product-card">
+        <span class="badge">Nuevo</span>
+        <div class="product-img">🦴</div>
+        <div class="product-info">
+          <span class="product-tag">Alimento</span>
+          <h3 class="product-title">Alimento Órgánico Perro Adulto (5kg)</h3>
+          <div class="product-price">$28.50</div>
+          <button class="btn-add">Añadir al Carrito</button>
+        </div>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="product-card">
+        <div class="product-img">🥏</div>
+        <div class="product-info">
+          <span class="product-tag">Juguetes</span>
+          <h3 class="product-title">Frisbee Resistente de Goma</h3>
+          <div class="product-price">$12.00</div>
+          <button class="btn-add">Añadir al Carrito</button>
+        </div>
+      </div>
+
+      <!-- Producto 4 -->
+      <div class="product-card">
+        <span class="badge">Oferta</span>
+        <div class="product-img">✂️</div>
+        <div class="product-info">
+          <span class="product-tag">Higiene</span>
+          <h3 class="product-title">Kit de Aseo Completo Mascotas</h3>
+          <div class="product-price">$19.99</div>
+          <button class="btn-add">Añadir al Carrito</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <p>© 2026 PawWorld PetShop. Todos los derechos reservados.</p>
+    <p>Diseñado con ❤️ para las mascotas.</p>
+  </footer>
+
+</body>
+</html>
